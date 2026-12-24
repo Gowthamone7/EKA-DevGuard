@@ -1,0 +1,14 @@
+Increase the maximum heap size for the payment service JVM. Update the JVM options in the deployment configuration or Dockerfile to use a larger heap, e.g. add or modify the environment variable:
+
+```
+JVM_OPTS="-Xms512m -Xmx2g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/heapdump.hprof"
+```
+
+If the service is launched via a shell script, edit the script to export the new JVM_OPTS before starting the Java process. For Kubernetes deployments, add or update the `resources.limits.memory` and `resources.requests.memory` fields to reflect the increased heap requirement. Additionally, enable heap dump generation for future diagnostics and monitor heap usage with alerts when usage exceeds 80%%.
+
+Example unified diff for a Dockerfile:
+```
+@@
+-ENV JVM_OPTS="-Xms256m -Xmx512m"
++ENV JVM_OPTS="-Xms512m -Xmx2g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/heapdump.hprof"
+```
