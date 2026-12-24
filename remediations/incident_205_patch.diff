@@ -1,0 +1,25 @@
+Increase the maximum heap size for the payment service JVM. For example, update the JVM options in the deployment configuration or Dockerfile to use a larger heap:
+
+```diff
+-# Existing JVM options
+-JVM_OPTS="-Xms256m -Xmx512m"
++# Updated JVM options with larger heap
++JVM_OPTS="-Xms512m -Xmx2g"
+```
+
+If the service is launched via a shell script, modify the command:
+
+```diff
+-"java $JVM_OPTS -jar payment-service.jar"
++"java $JVM_OPTS -jar payment-service.jar"
+```
+
+Additionally, enable heap dumps for future diagnostics:
+
+```diff
+-# Existing flags
+-JVM_OPTS="-Xms512m -Xmx2g"
++JVM_OPTS="-Xms512m -Xmx2g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/var/log/heapdump.hprof"
+```
+
+After applying the changes, redeploy the service and monitor memory usage. If the OOM persists, investigate potential memory leaks in `OrderProcessor` and add unit tests to detect large collections or unclosed resources.
