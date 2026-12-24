@@ -1,0 +1,5 @@
+Increase the maximum heap size for the payment-service JVM. For example, edit the service’s startup script or Dockerfile to set `JAVA_OPTS="-Xms512m -Xmx2g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/heapdump.hprof"`. If using a Kubernetes deployment, add resource limits: `resources:
+  limits:
+    memory: 4Gi
+  requests:
+    memory: 2Gi`. Additionally, enable heap dumps for future diagnostics and monitor memory usage with alerts when usage exceeds 80% of the limit.
